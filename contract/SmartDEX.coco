@@ -1,0 +1,35 @@
+coco SmartDEX
+
+// Participant-aware logic for a Smart DEX
+state logic:
+    reputation Map[Identifier]I64
+    trade_count Map[Identifier]I64
+
+endpoint deploy Init():
+    pass
+
+endpoint dynamic ExecuteTrade(amount I64):
+    // Mutate state of the logic
+    mutate rep <- SmartDEX.Logic.reputation
+    mutate count <- SmartDEX.Logic.trade_count
+    
+    var currentRep = rep[Sender]
+    var currentCount = count[Sender]
+    
+    // Enforcement Rules
+    if currentRep < 30 and amount > 1000:
+        throw "Rejected: max trade exceeded"
+
+    if currentRep < 20: // Let's say less than 20 is completely rejected
+        throw "Rejected: reputation too low"
+
+    // Increment successfully
+    count[Sender] = currentCount + 1
+    rep[Sender] = currentRep + 5
+
+endpoint static GetParticipant() -> (reputation I64, tradeCount I64):
+    observe rep <- SmartDEX.Logic.reputation
+    observe count <- SmartDEX.Logic.trade_count
+    
+    reputation = rep[Sender]
+    tradeCount = count[Sender]

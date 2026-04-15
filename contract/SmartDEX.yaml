@@ -1,0 +1,39 @@
+module:
+  name: SmartDEX
+  version: 1.0.0
+  author: Participant-Aware DEX Team
+  description: Participant-aware logic for a Smart DEX tracking reputation and trade count
+state:
+  logic:
+    - name: reputation
+      type: Map[Identifier]I64
+      description: "Reputation score per participant"
+    - name: trade_count
+      type: Map[Identifier]I64
+      description: "Total trades executed per participant"
+endpoints:
+  - name: Init
+    type: deploy
+    mutates: []
+    observes: []
+  - name: ExecuteTrade
+    type: dynamic
+    arguments:
+      - name: amount
+        type: I64
+    mutates:
+      - SmartDEX.Logic.reputation
+      - SmartDEX.Logic.trade_count
+    observes: []
+  - name: GetParticipant
+    type: static
+    arguments: []
+    returns:
+      - name: reputation
+        type: I64
+      - name: tradeCount
+        type: I64
+    observes:
+      - SmartDEX.Logic.reputation
+      - SmartDEX.Logic.trade_count
+    mutates: []
