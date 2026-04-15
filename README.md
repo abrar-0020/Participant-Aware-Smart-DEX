@@ -1,5 +1,10 @@
 # Participant-Aware Smart DEX 🚀
 
+> [!IMPORTANT]
+> **Status: Under Development**
+> This project is currently a functional prototype and is actively being developed. Features and documentation are subject to change.
+
+
 This repository demonstrates a complete working prototype of a **Participant-Aware Smart DEX**, powered by the MOI network and Cocolang. 
 
 ## The Problem
